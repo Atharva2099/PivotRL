@@ -71,10 +71,11 @@ PivotRL/
 │   ├── gsm8k_sft_a.jsonl
 │   └── gsm8k_sft_b.jsonl
 │
-├── data/                     # gitignored (generate locally)
-│   ├── raw/                  # Kimi API responses
-│   ├── processed/            # Structured traces, NLL scores, pivot annotations
-│   └── eval/                 # Eval outputs
+├── data/
+│   ├── sample/               # Synthetic format examples (committed)
+│   ├── raw/                  # Kimi API responses — gitignored (see below)
+│   ├── processed/            # Structured traces, NLL scores — gitignored
+│   └── eval/                 # Eval outputs — gitignored (see results/)
 │
 └── requirements.txt
 ```
@@ -159,6 +160,25 @@ python evaluation/eval_aime.py --checkpoint runs/sft_pivot_weighted/best
 | Hardware | NVIDIA RTX 4090 (24GB) |
 | Training traces | 182 Kimi K2.5 competition math traces |
 | Pivot weight | 2.5× (SFT-B only) |
+
+---
+
+## Data & Reproducibility
+
+The raw Kimi traces and structured training data are **not included** in this repo for two reasons:
+1. **Competition math problems** (AMC/AIME) are copyrighted by the Mathematical Association of America — redistribution is [explicitly prohibited](https://maa.org/student-programs/amc/maa-american-mathematics-competitions-policies/).
+2. **Kimi model outputs** are subject to [Moonshot AI's Terms of Service](https://platform.moonshot.ai/docs/agreement/modeluse).
+
+**To reproduce the dataset**, run the data pipeline scripts in order — you'll need an OpenRouter API key (~$0.45 for 200 traces at current pricing):
+```bash
+python data_pipeline/1_scrape_kimi.py --n-samples 200
+python data_pipeline/2_segment_traces.py
+python data_pipeline/3_compute_nll.py     # GPU required
+python data_pipeline/4_detect_pivots.py
+python data_pipeline/5_format_data.py
+```
+
+`data/sample/` contains **two synthetic examples** (original problems, not from any competition) illustrating the exact JSON schema used for raw traces and structured traces.
 
 ---
 

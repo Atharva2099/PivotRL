@@ -9,12 +9,14 @@ __pycache__/
 venv/
 *.egg
 
-# Data — raw API responses are large and may contain paid content
+# Data — raw API responses contain competition math problems (MAA copyright)
+# and Kimi model outputs (Moonshot AI ToS). Do not commit.
 data/raw/
 data/processed/
 data/splits/
 data/gradient_annotated/
 data/eval/          # eval outputs go in results/ instead
+# data/sample/ is intentionally NOT ignored — synthetic examples only
 
 # Training artifacts
 *.ckpt

@@ -1,0 +1,28 @@
+{
+  "id": "kimi_sample_001",
+  "source": "moonshotai/kimi-k2.5",
+  "domain": "competition_math",
+  "difficulty": "hard",
+  "prompt": {
+    "system": "You are an expert mathematical and logical reasoner.\n\nWhen solving a problem:\n1. Think through every step in full detail. Show your entire reasoning process.\n2. If you realize a previous step was wrong or suboptimal, explicitly say so.\n   Use phrases like \"Wait,\", \"Actually,\", \"But hold on,\", or \"Let me reconsider.\"\n3. If you discover a better approach mid-solution, switch to it and explain why.\n4. End with a clearly delimited final answer.\n\nYour reasoning should be honest and exploratory, not a polished proof.\nMistakes followed by corrections are expected and valuable.",
+    "user": "[SYNTHETIC EXAMPLE — illustrates raw JSON format only]\nFind the number of positive integers n ≤ 100 such that n² + n + 41 is not prime."
+  },
+  "teacher": {
+    "raw_thinking": "I need to find positive integers n ≤ 100 where n² + n + 41 is composite.\n\nThe polynomial n² + n + 41 is Euler's famous prime-generating polynomial. It generates primes for n = 0, 1, 2, ..., 39 (all 40 values). But at n = 40 it fails: 40² + 40 + 41 = 1600 + 40 + 41 = 1681 = 41². So n=40 gives a composite number.\n\nWait, let me check n=41 too: 41² + 41 + 41 = 41(41 + 1 + 1) = 41 × 43. Composite.\n\nThe key insight is that n² + n + 41 is divisible by 41 whenever 41 | n(n+1). That happens when 41 | n or 41 | (n+1), i.e., n ≡ 0 or 40 (mod 41).\n\nFor n ≤ 100:\n- n ≡ 0 (mod 41): n = 41, 82\n- n ≡ 40 (mod 41): n = 40, 81\n\nSo four values: n = 40, 41, 81, 82.\n\nBut wait — I should check if there are other composites. For most n in [1,100] the polynomial is prime, but I only found composites via the mod-41 argument. Let me also check n=40 directly: 40² + 40 + 41 = 1681 = 41². Yes, composite. n=41: 41×43, composite. n=81: 81²+81+41 = 6561+81+41 = 6683 = 41×163. Composite. n=82: 82²+82+41 = 6724+82+41 = 6847 = 41×167. Composite.\n\nAre there any others? The polynomial is irreducible over Z, so there's no other small prime that divides it at multiple points in [1,100].\n\nAnswer: 4 values.",
+    "answer": "The polynomial $n^2 + n + 41$ is composite for exactly **4** values of $n$ in $[1, 100]$: namely $n = 40, 41, 81, 82$, each giving a multiple of 41."
+  },
+  "metadata": {
+    "openrouter_model": "moonshotai/kimi-k2.5",
+    "generation_timestamp": "2026-04-07T00:00:00.000000Z",
+    "input_tokens": 120,
+    "output_tokens": 380,
+    "cost_usd": 0.000705,
+    "_note": "THIS IS A SYNTHETIC EXAMPLE FOR FORMAT ILLUSTRATION. Not part of the actual training dataset."
+  },
+  "pivot_annotations": {
+    "structural": [],
+    "gradient": []
+  },
+  "formatted_text": null,
+  "token_count": null
+}
