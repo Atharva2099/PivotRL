@@ -174,10 +174,10 @@ python evaluation/eval_aime.py --checkpoint runs/sft_pivot_weighted/best
 ## Citation
 
 ```bibtex
-@misc{pivotrl2025,
+@misc{pivotrl2026,
   title   = {PivotRL: Distilling Reasoning at Pivot States},
   author  = {Atharva},
-  year    = {2025},
+  year    = {2026},
   url     = {https://github.com/Atharva2099/PivotRL}
 }
 ```
