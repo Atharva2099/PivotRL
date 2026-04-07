@@ -1,0 +1,25 @@
+# GRPO config — Experiment C (PivotRL-lite)
+# Only runs if viability audit passes (mixed-outcome rate > 30%)
+# Starts from Experiment A's SFT checkpoint
+#
+# Usage:
+#   python src/train_grpo.py --config configs/grpo.yaml \
+#       --sft-checkpoint runs/sft_baseline/best
+
+model:
+  name: google/gemma-4-E4B-it
+  sft_checkpoint: runs/sft_baseline/best
+
+data:
+  traces_path: data/processed/structured_traces.jsonl
+  pivots_path: data/processed/pivot_annotations.jsonl
+
+grpo:
+  n_samples: 4              # rollouts per pivot
+  beta: 0.1                 # KL penalty coefficient
+  learning_rate: 0.00005    # lower than SFT — fine-tuning
+  temperature: 0.7
+  epochs: 1                 # one pass over pivot set
+
+output:
+  dir: runs

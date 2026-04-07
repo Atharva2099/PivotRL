@@ -1,0 +1,38 @@
+# SFT config — Experiments A (baseline) and B (pivot-weighted)
+# Uses Unsloth FastLanguageModel for Gemma 4 E4B compatibility
+#
+# Usage:
+#   Experiment A: python src/train_sft.py --config configs/sft.yaml
+#   Experiment B: python src/train_sft.py --config configs/sft.yaml \
+#                   --pivot-weight 2.5 --pivot-annotations data/processed/pivot_annotations.jsonl
+
+model:
+  name: google/gemma-4-E4B-it
+
+lora:
+  r: 16
+  alpha: 16        # Unsloth recommends alpha == r
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj    # include MLP layers per Unsloth docs
+    - up_proj
+    - down_proj
+  dropout: 0       # Unsloth recommends 0
+
+data:
+  traces_path: data/processed/structured_traces.jsonl
+
+training:
+  epochs: 3
+  batch_size: 1
+  gradient_accumulation_steps: 4
+  learning_rate: 0.0002
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  max_seq_length: 2048
+
+output:
+  dir: runs

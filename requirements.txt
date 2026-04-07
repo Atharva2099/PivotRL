@@ -1,0 +1,20 @@
+# Core API & data
+openai>=1.0.0          # OpenAI-compatible SDK — used for OpenRouter API calls
+huggingface_hub>=0.30  # Model card access, GGUF upload
+transformers>=5.0.0    # Tokenizer, chat template
+
+# Local preprocessing & verification
+sympy>=1.12            # Algebraic equivalence checking in local_verifier.py
+
+# Training (install on RunPod, not Mac)
+# torch
+# peft
+# trl
+# bitsandbytes
+# accelerate
+# datasets
+
+# Utilities
+tqdm>=4.0
+rich>=13.0             # Pretty progress output
+pyyaml>=6.0            # Config files

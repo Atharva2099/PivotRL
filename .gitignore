@@ -1,0 +1,41 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+*.egg
+
+# Data — raw API responses are large and may contain paid content
+data/raw/
+data/processed/
+data/splits/
+data/gradient_annotated/
+data/eval/          # eval outputs go in results/ instead
+
+# Training artifacts
+*.ckpt
+*.pt
+*.safetensors
+runs/
+wandb/
+logs/
+
+# Model export
+*.gguf
+*.bin
+
+# IDE / OS
+.DS_Store
+.vscode/
+.idea/
+.claude/
+.claude_session
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+research/*.ipynb   # keep notebooks local, not in repo
