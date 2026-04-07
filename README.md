@@ -191,6 +191,46 @@ python data_pipeline/5_format_data.py
 
 ---
 
+## Future Work — PivotRL v2
+
+The core pivot detection methodology is sound. The limiting factors in this experiment were **data scale** (182 traces) and **domain choice** (competition math). A stronger follow-up would change both.
+
+### Switch to multi-file code generation
+
+Math was the wrong domain for step-level RL because **intermediate step verification is an unsolved problem**. Sympy fails on Unicode superscripts, LaTeX macros, and multi-variable polynomials — which is why the GRPO stage never ran in this experiment.
+
+Code execution sidesteps this entirely:
+
+```bash
+# Math verification — fragile
+sympy.simplify(parse_expr("x**2 + 2*x") - parse_expr("x(x+2)")) == 0  # fails on unicode, latex, etc.
+
+# Code verification — trivial
+pytest test_solution.py  # pass = 1, fail = 0, always correct
+```
+
+**Why code is strictly better for PivotRL:**
+
+| | Math (this work) | Code (proposed) |
+|-|-----------------|-----------------|
+| Step verification | Sympy — brittle, false negatives | `pytest` — exact, free |
+| Reward signal | Binary, hard to extract | Partial credit from N tests |
+| Pivot naturalness | "Surprising math step" — vague | File/function boundaries — structural |
+| Audit reliability | Broken (100% false negatives) | Run tests — always reliable |
+| GRPO feasibility | Blocked by verifier | Works end-to-end |
+
+**Natural pivots in code** occur at interface boundaries — the moment a function needs to call something defined in another file, or a class needs to implement an interface. These are structurally identifiable high-NLL points, not just "hard steps."
+
+### Suggested v2 design
+
+1. **Teacher**: DeepSeek Coder or Claude generating multi-file solutions to competitive programming problems
+2. **Student**: A small code model (e.g. Qwen2.5-Coder-3B)
+3. **Pivot detection**: Same NLL spike method — spikes at cross-file dependencies and interface definitions
+4. **GRPO reward**: `pytest` pass rate — exact, no parsing needed
+5. **Benchmark**: HumanEval / MBPP / SWE-bench-lite — all pass/fail, no normalization
+
+---
+
 ## Citation
 
 ```bibtex
